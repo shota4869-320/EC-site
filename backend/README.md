@@ -1,6 +1,6 @@
 # EC Site Backend
 
-FastAPI + SQLAlchemy (SQLite) 製のECサイトAPI。フロントエンド(`app/static`配下の素のHTML/CSS/JS)も同じサーバーから配信します。
+FastAPI + SQLAlchemy (SQLite) 製のECサイトAPI。フロントエンドは別ディレクトリの [`frontend/`](../frontend/README.md) にあり、CORS経由で連携します。
 
 ## セットアップ
 
@@ -17,7 +17,15 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-起動後、ブラウザで http://127.0.0.1:8000/ を開くと商品一覧ページが表示されます。DBファイル(`ec_site.db`)は初回起動時に自動作成され、商品データも自動シードされます。
+起動後、APIは http://127.0.0.1:8000/api で待ち受けます。DBファイル(`ec_site.db`)は初回起動時に自動作成され、商品データも自動シードされます。画面を確認するには [`frontend/`](../frontend/README.md) を別途起動してください。
+
+## CORS
+
+デフォルトでは `http://localhost:*` / `http://127.0.0.1:*` からのアクセスのみ許可しています(ローカル開発用)。本番でフロントエンドを別ドメインにデプロイする場合は、環境変数 `EC_SITE_ALLOWED_ORIGINS` にカンマ区切りでオリジンを指定してください。
+
+```bash
+export EC_SITE_ALLOWED_ORIGINS="https://ec-site.example.com"
+```
 
 ## テスト
 

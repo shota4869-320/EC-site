@@ -1,4 +1,3 @@
-const API_BASE = "/api";
 const TOKEN_KEY = "ec_token";
 const USER_KEY = "ec_user";
 
